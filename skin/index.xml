@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<skin>
+  <information>
+    <name>Archive Index</name>
+    <version>0.1</version>
+    <description>
+      <![CDATA[박물관 블로그를 위한 다크 모눈 아카이브 스킨. 세로 제호 사이드바, 장부형 목록, 목차, 3색 커스터마이즈, 빈 줄 기반 문단 모드를 지원합니다.]]>
+    </description>
+    <license>
+      <![CDATA[개인 사용 스킨]]>
+    </license>
+  </information>
+  <author>
+    <name>Hyane</name>
+    <homepage>https://hyane.tistory.com</homepage>
+    <email></email>
+  </author>
+  <default>
+    <recentEntries>5</recentEntries>
+    <recentComments>5</recentComments>
+    <recentTrackbacks>5</recentTrackbacks>
+    <itemsOnGuestbook>10</itemsOnGuestbook>
+    <tagsInCloud>30</tagsInCloud>
+    <sortInCloud>1</sortInCloud>
+    <expandComment>1</expandComment>
+    <expandTrackback>0</expandTrackback>
+    <lengthOfRecentNotice>25</lengthOfRecentNotice>
+    <lengthOfRecentEntry>27</lengthOfRecentEntry>
+    <lengthOfRecentComment>30</lengthOfRecentComment>
+    <lengthOfRecentTrackback>30</lengthOfRecentTrackback>
+    <lengthOfLink>30</lengthOfLink>
+    <entriesOnPage>10</entriesOnPage>
+    <entriesOnList>15</entriesOnList>
+    <showListLock>0</showListLock>
+    <showListOnCategory>1</showListOnCategory>
+    <showListOnArchive>1</showListOnArchive>
+    <commentMessage>
+      <none>댓글이 없습니다.</none>
+      <single>댓글 &lt;span class="cnt"&gt;하나&lt;/span&gt; 달렸습니다.</single>
+    </commentMessage>
+    <trackbackMessage>
+      <none>받은 트랙백이 없고</none>
+      <single>트랙백이 &lt;span class="cnt"&gt;하나&lt;/span&gt;이고</single>
+    </trackbackMessage>
+    <tree>
+      <color>e7e4dc</color>
+      <bgColor>15171b</bgColor>
+      <activeColor>c8f051</activeColor>
+      <activeBgColor>15171b</activeBgColor>
+      <labelLength>27</labelLength>
+      <showValue>1</showValue>
+    </tree>
+    <contentWidth>860</contentWidth>
+    <liststyle>simple</liststyle>
+    <cover>
+      <![CDATA[
+      [
+        { "name": "title", "title": "THE MUSEUM", "dataType": "RECENT", "data": { "category": "ALL", "size": 1 } },
+        { "name": "stats", "title": "", "dataType": "RECENT", "data": { "category": "ALL", "size": 1 } },
+        { "name": "cards", "title": "LATEST / 최근 글", "dataType": "RECENT", "data": { "category": "ALL", "size": 6 } },
+        { "name": "playlist", "title": "SONG_LIST / 아이돌 마스터 곡 모음", "dataType": "CUSTOM", "data": [
+          { "title": "본가 및 디어리, 믹스", "summary": "", "url": "/entry/%E3%80%90%EC%95%84%EC%9D%B4%EB%8F%8C-%EB%A7%88%EC%8A%A4%ED%84%B0%E3%80%91-%EB%B3%B8%EA%B0%80-%EB%B0%8F-%EB%94%94%EC%96%B4%EB%A6%AC-%EB%AF%B9%EC%8A%A4-%EA%B3%A1-%EB%AA%A8%EC%9D%8C", "thumbnail": "" },
+          { "title": "신데렐라 걸즈", "summary": "", "url": "/entry/%E3%80%90%EC%95%84%EC%9D%B4%EB%8F%8C-%EB%A7%88%EC%8A%A4%ED%84%B0-%EC%8B%A0%EB%8D%B0%EB%A0%90%EB%9D%BC-%EA%B1%B8%EC%A6%88%E3%80%91-%EA%B3%A1-%EB%AA%A8%EC%9D%8C", "thumbnail": "" },
+          { "title": "밀리언 라이브", "summary": "", "url": "/entry/%E3%80%90%EC%95%84%EC%9D%B4%EB%8F%8C-%EB%A7%88%EC%8A%A4%ED%84%B0-%EB%B0%80%EB%A6%AC%EC%96%B8-%EB%9D%BC%EC%9D%B4%EB%B8%8C%E3%80%91-%EA%B3%A1-%EB%AA%A8%EC%9D%8C", "thumbnail": "" },
+          { "title": "SideM", "summary": "", "url": "/entry/%E3%80%90%EC%95%84%EC%9D%B4%EB%8F%8C-%EB%A7%88%EC%8A%A4%ED%84%B0-SideM%E3%80%91-%EA%B3%A1-%EB%AA%A8%EC%9D%8C", "thumbnail": "" },
+          { "title": "샤이니 컬러즈", "summary": "", "url": "/entry/%E3%80%90%EC%95%84%EC%9D%B4%EB%8F%8C-%EB%A7%88%EC%8A%A4%ED%84%B0-%EC%83%A4%EC%9D%B4%EB%8B%88-%EC%BB%AC%EB%9F%AC%EC%A6%88%E3%80%91-%EA%B3%A1-%EB%AA%A8%EC%9D%8C", "thumbnail": "" },
+          { "title": "학원 아이돌 마스터", "summary": "", "url": "/entry/%E3%80%90%ED%95%99%EC%9B%90-%EC%95%84%EC%9D%B4%EB%8F%8C-%EB%A7%88%EC%8A%A4%ED%84%B0%E3%80%91-%EA%B3%A1-%EB%AA%A8%EC%9D%8C", "thumbnail": "" },
+          { "title": "디어리 스타즈·vα-liv", "summary": "", "url": "/entry/%E3%80%90%EC%95%84%EC%9D%B4%EB%8F%8C-%EB%A7%88%EC%8A%A4%ED%84%B0-%EB%94%94%EC%96%B4%EB%A6%AC-%EC%8A%A4%ED%83%80%EC%A6%88%C2%B7v%CE%B1-liv%E3%80%91-%EA%B3%A1-%EB%AA%A8%EC%9D%8C", "thumbnail": "" }
+        ] },
+        { "name": "tiles", "title": "FLOOR_GUIDE / 카테고리", "dataType": "RECENT", "data": { "category": "ALL", "size": 1 } }
+      ]
+      ]]>
+    </cover>
+  </default>
+
+  <cover>
+    <item>
+      <name>title</name>
+      <label><![CDATA[대문 제목 (큰 글씨 + 블로그 설명)]]></label>
+      <description><![CDATA[커버 제목에 쓴 글자를 큰 제목으로 보여줍니다. 두 단어 이상이면 첫 단어는 테두리 글씨가 됩니다. 아래에는 블로그 설명이 나옵니다. 데이터는 아무거나 골라도 쓰이지 않습니다.]]></description>
+    </item>
+    <item>
+      <name>stats</name>
+      <label><![CDATA[현황판 (글 수 · 카테고리 수 · UPTIME · 방문자)]]></label>
+      <description><![CDATA[전체 글 수, 1단 카테고리 수, UPTIME, 오늘/전체 방문자를 4칸으로 보여줍니다. 데이터는 아무거나 골라도 쓰이지 않습니다. 제목을 비우면 제목 줄이 숨겨집니다.]]></description>
+    </item>
+    <item>
+      <name>cards</name>
+      <label><![CDATA[카드 3열 (이미지 · 제목 · 요약)]]></label>
+      <description><![CDATA[대표 이미지 + 제목 + 요약 카드를 3열로 보여줍니다. 최신 글에서 카테고리를 고르면 그 카테고리 글만 나옵니다. 3의 배수 개수를 추천합니다.]]></description>
+    </item>
+    <item>
+      <name>featured</name>
+      <label><![CDATA[가로형 카드 2열 (왼쪽 이미지)]]></label>
+      <description><![CDATA[이미지를 왼쪽에 둔 가로형 카드를 2열로 보여줍니다. 2·4·6개를 추천합니다.]]></description>
+    </item>
+    <item>
+      <name>ledger</name>
+      <label><![CDATA[줄 목록 (날짜 · 카테고리 · 제목)]]></label>
+      <description><![CDATA[글을 한 줄씩 날짜 / 카테고리 / 제목으로 보여줍니다. 많은 글을 짧게 보여줄 때 좋습니다.]]></description>
+    </item>
+    <item>
+      <name>playlist</name>
+      <label><![CDATA[링크 버튼 격자 (제목만, LIST_01 번호)]]></label>
+      <description><![CDATA[제목만 있는 버튼을 격자로 보여줍니다. 곡 모음처럼 '직접 입력'으로 제목과 주소를 넣는 용도에 좋습니다.]]></description>
+    </item>
+    <item>
+      <name>tiles</name>
+      <label><![CDATA[카테고리 타일 (카테고리 바로가기)]]></label>
+      <description><![CDATA[사이드바 카테고리(1단)를 아이콘 · 이름 · 글 수 · 하위 카테고리 타일로 자동으로 보여줍니다. 데이터는 아무거나 골라도 쓰이지 않습니다.]]></description>
+    </item>
+  </cover>
+
+  <liststyle>
+    <item>
+      <label><![CDATA[심플]]></label>
+      <value>simple</value>
+    </item>
+    <item>
+      <label><![CDATA[웹진]]></label>
+      <value>webzine</value>
+    </item>
+    <item>
+      <label><![CDATA[웹진2]]></label>
+      <value>webzine2</value>
+    </item>
+    <item>
+      <label><![CDATA[갤러리]]></label>
+      <value>gallery</value>
+    </item>
+    <item>
+      <label><![CDATA[갤러리2]]></label>
+      <value>gallery2</value>
+    </item>
+    <item>
+      <label><![CDATA[메모]]></label>
+      <value>memo</value>
+    </item>
+    <item>
+      <label><![CDATA[배너]]></label>
+      <value>banner</value>
+    </item>
+  </liststyle>
+
+  <variables>
+    <variablegroup name="화면">
+      <variable>
+        <name>default-theme</name>
+        <label><![CDATA[기본 모드]]></label>
+        <type>SELECT</type>
+        <option><![CDATA[
+          [
+            {"name":"dark", "label":"블랙 모드", "value":"dark"},
+            {"name":"light", "label":"화이트 모드", "value":"light"},
+            {"name":"system", "label":"방문자 기기 설정 따라가기", "value":"system"}
+          ]
+        ]]></option>
+        <default>dark</default>
+        <description><![CDATA[처음 방문했을 때의 모드입니다. 방문자가 사이드바의 전환 버튼을 누르면 그 선택이 브라우저에 기억됩니다.]]></description>
+      </variable>
+      <variable>
+        <name>side-position</name>
+        <label><![CDATA[사이드바 위치]]></label>
+        <type>SELECT</type>
+        <option><![CDATA[
+          [
+            {"name":"left", "label":"왼쪽", "value":"left"},
+            {"name":"right", "label":"오른쪽", "value":"right"}
+          ]
+        ]]></option>
+        <default>left</default>
+        <description><![CDATA[넓은 화면에서 위젯 사이드바를 놓을 쪽입니다. 좁은 화면에서는 항상 상단 메뉴가 됩니다.]]></description>
+      </variable>
+      <variable>
+        <name>footer-text</name>
+        <label><![CDATA[하단 카피라이트 문구]]></label>
+        <type>STRING</type>
+        <option />
+        <default><![CDATA[dye the world]]></default>
+        <description><![CDATA[© 필명 — 블로그 이름, 뒤에 붙는 문구입니다.]]></description>
+      </variable>
+    </variablegroup>
+
+    <variablegroup name="블랙 모드 색상">
+      <variable>
+        <name>bg-color</name>
+        <label><![CDATA[배경색]]></label>
+        <type>COLOR</type>
+        <option />
+        <default><![CDATA[#15171b]]></default>
+        <description><![CDATA[페이지 배경색입니다.]]></description>
+      </variable>
+      <variable>
+        <name>text-color</name>
+        <label><![CDATA[텍스트 색]]></label>
+        <type>COLOR</type>
+        <option />
+        <default><![CDATA[#e7e4dc]]></default>
+        <description><![CDATA[기본 글자색입니다. 구분선·흐린 글자색은 배경색과 섞어서 자동으로 만들어집니다.]]></description>
+      </variable>
+      <variable>
+        <name>point-color</name>
+        <label><![CDATA[포인트 색]]></label>
+        <type>COLOR</type>
+        <option />
+        <default><![CDATA[#c8f051]]></default>
+        <description><![CDATA[링크, 강조, 호버 색입니다.]]></description>
+      </variable>
+    </variablegroup>
+
+    <variablegroup name="화이트 모드 색상">
+      <variable>
+        <name>light-bg-color</name>
+        <label><![CDATA[배경색]]></label>
+        <type>COLOR</type>
+        <option />
+        <default><![CDATA[#f3f1ea]]></default>
+      </variable>
+      <variable>
+        <name>light-text-color</name>
+        <label><![CDATA[텍스트 색]]></label>
+        <type>COLOR</type>
+        <option />
+        <default><![CDATA[#1b1d21]]></default>
+      </variable>
+      <variable>
+        <name>light-point-color</name>
+        <label><![CDATA[포인트 색]]></label>
+        <type>COLOR</type>
+        <option />
+        <default><![CDATA[#4f7a00]]></default>
+        <description><![CDATA[밝은 배경에서는 블랙 모드의 형광 포인트가 잘 안 보이므로 조금 진한 색을 추천합니다.]]></description>
+      </variable>
+    </variablegroup>
+
+    <variablegroup name="본문">
+      <variable>
+        <name>para-mode</name>
+        <label><![CDATA[문단 모드]]></label>
+        <type>SELECT</type>
+        <option><![CDATA[
+          [
+            {"name":"auto", "label":"자동 (빈 줄이 있으면 빈 줄 구분)", "value":"auto"},
+            {"name":"line", "label":"빈 줄 구분 (한 줄씩 쓰는 글)", "value":"line"},
+            {"name":"para", "label":"문단 여백 (문단마다 32px)", "value":"para"}
+          ]
+        ]]></option>
+        <default>auto</default>
+        <description><![CDATA[한 줄마다 Enter 를 치고 빈 줄로 문단을 나누는 글은 '빈 줄 구분'이 자연스럽습니다.]]></description>
+      </variable>
+      <variable>
+        <name>show-hero</name>
+        <label><![CDATA[글 상단에 대표 이미지 표시]]></label>
+        <type>BOOL</type>
+        <option />
+        <default>false</default>
+        <description><![CDATA[대표 이미지가 본문 첫 사진과 같다면 꺼 두는 것을 추천합니다.]]></description>
+      </variable>
+    </variablegroup>
+
+    <variablegroup name="사이드바">
+      <variable>
+        <name>profile-image</name>
+        <label><![CDATA[프로필 이미지]]></label>
+        <type>IMAGE</type>
+        <option />
+        <default></default>
+        <description><![CDATA[세로형(3:4) 이미지를 추천합니다. 비워 두면 블로그 대표 이미지를 사용합니다.]]></description>
+      </variable>
+      <variable>
+        <name>profile-name</name>
+        <label><![CDATA[프로필 이름]]></label>
+        <type>STRING</type>
+        <option />
+        <default><![CDATA[@Hyane]]></default>
+        <description><![CDATA[비워 두면 @필명 으로 표시됩니다.]]></description>
+      </variable>
+      <variable>
+        <name>profile-intro</name>
+        <label><![CDATA[한 줄 소개]]></label>
+        <type>STRING</type>
+        <option />
+        <default><![CDATA[보고, 듣고, 플레이한 것들을 모아 두는 개인 박물관]]></default>
+      </variable>
+      <variable>
+        <name>uptime-label</name>
+        <label><![CDATA[UPTIME 위젯 제목]]></label>
+        <type>STRING</type>
+        <option />
+        <default><![CDATA[UPTIME]]></default>
+        <description><![CDATA[예: UPTIME, D-DAY, 개설한 지]]></description>
+      </variable>
+      <variable>
+        <name>uptime-date</name>
+        <label><![CDATA[UPTIME 기준 날짜]]></label>
+        <type>STRING</type>
+        <option />
+        <default><![CDATA[2020-12-18]]></default>
+        <description><![CDATA[2020-12-18 / 2020.12.18 / 20201218 / 2020년 12월 18일 모두 가능. 지난 날짜면 지난 일수, 앞으로의 날짜면 D-남은 일수로 표시됩니다. 비워 두면 위젯이 숨겨집니다.]]></description>
+      </variable>
+      <variable>
+        <name>songs-category</name>
+        <label><![CDATA[NOW PLAYING 카테고리 주소]]></label>
+        <type>STRING</type>
+        <option />
+        <default><![CDATA[/category/%F0%9F%8E%BC%20%EC%95%84%EC%9D%B4%EB%A7%88%EC%8A%A4/%EB%85%B8%EB%9E%98%20%EB%A6%AC%EC%8A%A4%ED%8A%B8]]></default>
+        <description><![CDATA[이 카테고리의 최신 글 5개를 사이드바에 보여줍니다. 비워 두면 숨겨집니다.]]></description>
+      </variable>
+    </variablegroup>
+  </variables>
+</skin>

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[##_page_title_##] :: [##_title_##]</title>
+  <!-- 폰트: 한글 Pretendard / 일본어 Noto Sans JP / 라벨용 영문 고정폭 JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+KR:wght@900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" id="hljsDark" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" id="hljsLight" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css" disabled>
+  <link rel="stylesheet" href="./style.css">
+  <!-- 스킨 편집 > 스킨 옵션 의 색 (다크 3색 / 라이트 3색) -->
+  <style>
+    :root, :root[data-theme="dark"] { --bg: [##_var_bg-color_##]; --text: [##_var_text-color_##]; --point: [##_var_point-color_##]; }
+    :root[data-theme="light"] { --bg: [##_var_light-bg-color_##]; --text: [##_var_light-text-color_##]; --point: [##_var_light-point-color_##]; }
+  </style>
+  <!-- 화면이 그려지기 전에 테마 결정 (깜빡임 방지) -->
+  <script>
+    (function () {
+      var d = "[##_var_default-theme_##]", t = null;
+      try { t = localStorage.getItem("museum-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = d === "system" ? (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : (d === "light" ? "light" : "dark");
+      }
+      document.documentElement.setAttribute("data-theme", t);
+      /* 사이드바 접힘 상태 (넓은 화면 전용, 이 브라우저에 기억) */
+      var s = null;
+      try { s = localStorage.getItem("museum-sidebar"); } catch (e) {}
+      if (s === "closed") document.documentElement.setAttribute("data-sidebar", "closed");
+    })();
+  </script>
+</head>
+<body id="[##_body_id_##]" data-side="[##_var_side-position_##]" data-para="[##_var_para-mode_##]" data-uptime="[##_var_uptime-date_##]" data-songs="[##_var_songs-category_##]">
+<s_t3>
+
+<!-- =================== 사이드바 =================== -->
+<aside class="side" id="side">
+  <div class="brand-rail">
+    <a href="[##_blog_link_##]" class="brand"><span class="brand-t">[##_title_##]</span><i class="brand-dot" aria-hidden="true"></i></a>
+    <small>MUSEUM · ARCHIVE</small>
+    <div class="rail-tools">
+      <!-- 블로그 주인에게만 보이는 바로가기 (script.js 에서 표시) -->
+      <a class="tool-btn owner-only" href="/manage/newpost/" aria-label="글쓰기" title="글쓰기" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+      </a>
+      <a class="tool-btn owner-only" href="/manage" aria-label="블로그 관리" title="블로그 관리" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </a>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="화이트/블랙 모드 전환" title="화이트/블랙 모드 전환">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <button type="button" class="tool-btn fold-btn" id="foldBtn" aria-controls="sideBody" aria-expanded="true" aria-label="사이드바 접기" title="사이드바 접기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15"/><path class="chev" d="M15.5 9.5l-2.5 2.5 2.5 2.5"/></svg>
+      </button>
+      <button type="button" class="menu-btn" id="menuBtn" aria-controls="sideBody" aria-expanded="false" aria-label="메뉴 열기">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+  <div class="side-body" id="sideBody">
+    <s_sidebar>
+      <s_sidebar_element>
+        <!-- 프로필 -->
+        <div class="me">
+          <div class="pic">
+            <s_if_var_profile-image><img src="[##_var_profile-image_##]" alt=""></s_if_var_profile-image>
+            <s_not_var_profile-image><img src="[##_image_##]" alt=""></s_not_var_profile-image>
+          </div>
+          <div>
+            <b><s_if_var_profile-name>[##_var_profile-name_##]</s_if_var_profile-name><s_not_var_profile-name>@[##_blogger_##]</s_not_var_profile-name></b>
+            <p class="intro">[##_var_profile-intro_##]</p>
+          </div>
+        </div>
+      </s_sidebar_element>
+      <s_sidebar_element>
+        <!-- 검색 -->
+        <s_search>
+          <form class="search" onsubmit="return false">
+            <span>&gt;</span>
+            <input type="text" name="[##_search_name_##]" value="[##_search_text_##]" placeholder="search_" onkeypress="if (event.keyCode == 13) { [##_search_onclick_submit_##] }">
+          </form>
+        </s_search>
+      </s_sidebar_element>
+      <s_sidebar_element>
+        <!-- 카테고리 -->
+        <div><div class="side-label">INDEX / CATEGORY</div><nav class="idx" id="idx">[##_category_list_##]</nav></div>
+      </s_sidebar_element>
+      <s_sidebar_element>
+        <!-- 개설일 (UPTIME) -->
+        <div class="uptime" id="uptimeBox"><div class="side-label">[##_var_uptime-label_##]</div><div class="n" id="uptime">—</div><div class="s" id="uptimeSince"></div><div class="bar"></div></div>
+      </s_sidebar_element>
+      <s_sidebar_element>
+        <!-- 노래 (NOW PLAYING) -->
+        <div class="np" id="np" hidden><div class="side-label">NOW PLAYING / SONGS</div><div class="np-list" id="npList"></div></div>
+      </s_sidebar_element>
+      <s_sidebar_element>
+        <!-- 최근 글 -->
+        <div class="recent"><div class="side-label">RECENT</div>
+          <ul>
+            <s_rctps_rep>
+              <li><a href="[##_rctps_rep_link_##]"><span>[##_rctps_rep_title_##]</span><i>[##_rctps_rep_simple_date_##]</i></a></li>
+            </s_rctps_rep>
+          </ul>
+        </div>
+      </s_sidebar_element>
+      <s_sidebar_element>
+        <!-- 방문자수 -->
+        <div class="counter"><div class="side-label">VISITORS</div>
+          <dl><dt>TOTAL</dt><dd>[##_count_total_##]</dd><dt>TODAY</dt><dd>[##_count_today_##]</dd><dt>YESTERDAY</dt><dd>[##_count_yesterday_##]</dd></dl>
+        </div>
+      </s_sidebar_element>
+    </s_sidebar>
+  </div>
+</aside>
+
+<!-- =================== 본문 영역 =================== -->
+<div class="main">
+  <div class="crumb"><span id="crumb">~/museum/<b>all</b></span>
+    <nav><a href="[##_blog_link_##]">home</a><a href="[##_guestbook_link_##]">guestbook</a><a href="[##_taglog_link_##]">tags</a></nav>
+  </div>
+
+  [##_revenue_list_upper_##]
+
+  <!-- ---------- 홈 커버 (꾸미기 > 홈 화면 설정 > 커버) ----------
+       홈 설정을 '최신 글'로 두면 이 영역은 나오지 않고 아래 글 목록만 나옵니다. -->
+  <s_cover_group>
+    <div class="covers">
+      <s_cover_rep>
+        <s_cover name="title">
+          <section class="cover cover-hero">
+            <h1 class="big-title">[##_cover_title_##]</h1>
+            <p class="hh-desc">[##_desc_##]</p>
+          </section>
+        </s_cover>
+        <s_cover name="stats">
+          <section class="cover cover-stats">
+            <h2 class="cover-title"><b>&gt;</b> [##_cover_title_##]</h2>
+            <dl class="stats">
+              <div><dt>ENTRIES</dt><dd class="st-entries">—</dd></div>
+              <div><dt>FOLDERS</dt><dd class="st-folders">—</dd></div>
+              <div><dt class="st-up-label">UPTIME</dt><dd class="st-uptime">—</dd></div>
+              <div><dt>VISITORS · TODAY</dt><dd>[##_count_today_##]<small> / [##_count_total_##]</small></dd></div>
+            </dl>
+          </section>
+        </s_cover>
+        <s_cover name="tiles">
+          <section class="cover cover-tiles">
+            <h2 class="cover-title"><b>&gt;</b> [##_cover_title_##]</h2>
+            <div class="tiles"></div>
+          </section>
+        </s_cover>
+        <s_cover name="cards">
+          <section class="cover cover-cards">
+            <h2 class="cover-title"><b>&gt;</b> [##_cover_title_##]</h2>
+            <div class="cards">
+              <s_cover_item>
+                <a class="card" href="[##_cover_item_url_##]">
+                  <div class="thumb"><s_cover_item_thumbnail><img src="[##_cover_item_thumbnail_##]" alt="" loading="lazy"></s_cover_item_thumbnail></div>
+                  <div class="body">
+                    <s_cover_item_article_info><span class="meta"><span class="cat">[##_cover_item_category_##]</span><span class="date">[##_cover_item_simple_date_##]</span></span></s_cover_item_article_info>
+                    <h3>[##_cover_item_title_##]</h3>
+                    <p>[##_cover_item_summary_##]</p>
+                  </div>
+                </a>
+              </s_cover_item>
+            </div>
+            <s_cover_url><a class="more" href="[##_cover_url_##]">[ more → ]</a></s_cover_url>
+          </section>
+        </s_cover>
+        <s_cover name="featured">
+          <section class="cover cover-featured">
+            <h2 class="cover-title"><b>&gt;</b> [##_cover_title_##]</h2>
+            <div class="picks">
+              <s_cover_item>
+                <a class="pick" href="[##_cover_item_url_##]">
+                  <div class="thumb"><s_cover_item_thumbnail><img src="[##_cover_item_thumbnail_##]" alt="" loading="lazy"></s_cover_item_thumbnail></div>
+                  <div class="body">
+                    <s_cover_item_article_info><span class="meta"><span class="cat">[##_cover_item_category_##]</span><span class="date">[##_cover_item_simple_date_##]</span></span></s_cover_item_article_info>
+                    <h3>[##_cover_item_title_##]</h3>
+                    <p>[##_cover_item_summary_##]</p>
+                  </div>
+                </a>
+              </s_cover_item>
+            </div>
+          </section>
+        </s_cover>
+        <s_cover name="ledger">
+          <section class="cover cover-ledger">
+            <h2 class="cover-title"><b>&gt;</b> [##_cover_title_##]</h2>
+            <div class="ledger-head"><span>DATE</span><span>CAT</span><span>TITLE</span><span></span></div>
+            <div class="rows">
+              <s_cover_item>
+                <a class="row" href="[##_cover_item_url_##]">
+                  <s_cover_item_article_info><span class="mono date">[##_cover_item_simple_date_##]</span><span class="cat">[##_cover_item_category_##]</span></s_cover_item_article_info>
+                  <s_cover_item_not_article_info><span class="mono date">—</span><span class="cat">LINK</span></s_cover_item_not_article_info>
+                  <h3 class="row-title">[##_cover_item_title_##]</h3>
+                  <span class="arr">↗</span>
+                </a>
+              </s_cover_item>
+            </div>
+            <s_cover_url><a class="more" href="[##_cover_url_##]">[ more → ]</a></s_cover_url>
+          </section>
+        </s_cover>
+        <s_cover name="playlist">
+          <section class="cover playlist">
+            <h2 class="cover-title"><b>&gt;</b> [##_cover_title_##]</h2>
+            <div class="pl-grid">
+              <s_cover_item>
+                <a href="[##_cover_item_url_##]"><i>LIST</i><b>[##_cover_item_title_##]</b></a>
+              </s_cover_item>
+            </div>
+          </section>
+        </s_cover>
+      </s_cover_rep>
+    </div>
+  </s_cover_group>
+
+  <!-- ---------- 글 목록 (카테고리 / 검색 / 태그) ---------- -->
+  <s_list>
+    <section class="list-wrap [##_list_style_##]">
+      <div class="list-head">
+        <div class="k">INDEX OF</div>
+        <h1 class="list-title" id="listTitle">[##_list_conform_##]</h1>
+        <div class="sub">// [##_list_count_##] entries · [##_list_description_##]</div>
+      </div>
+      <div class="ledger-head"><span>DATE</span><span>TITLE</span><span></span></div>
+      <div class="rows">
+        <s_list_empty><div class="empty">// 아직 전시된 글이 없어요.</div></s_list_empty>
+        <s_list_rep>
+          <!-- 한 가지 마크업을 목록 스타일(카테고리 관리)에 따라 CSS 로 다르게 보여줌 -->
+          <a class="row li" href="[##_list_rep_link_##]">
+            <div class="thumb"><s_list_rep_thumbnail><img src="[##_list_rep_thumbnail_##]" alt="" loading="lazy"></s_list_rep_thumbnail></div>
+            <span class="mono date">[##_list_rep_regdate_##]</span>
+            <h3 class="row-title">[##_list_rep_title_text_##]</h3>
+            <p class="row-summary">[##_list_rep_summary_##]</p>
+            <span class="mono cmt">COMMENTS [##_list_rep_rp_cnt_##]</span>
+            <span class="arr">↗</span>
+          </a>
+        </s_list_rep>
+      </div>
+    </section>
+  </s_list>
+
+  <!-- ---------- 글 (홈/목록에서는 행, 글 페이지에서는 본문) ---------- -->
+  <div class="articles">
+    <s_article_rep>
+      <s_index_article_rep>
+        <a class="row index-row" href="[##_article_rep_link_##]">
+          <span class="mono date">[##_article_rep_simple_date_##]</span>
+          <span class="cat">[##_article_rep_category_##]</span>
+          <h3 class="row-title">[##_article_rep_title_##]</h3>
+          <span class="arr">↗</span>
+        </a>
+      </s_index_article_rep>
+
+      <s_permalink_article_rep>
+        <div class="article-wrap">
+          <article class="post">
+            <div class="file-tab" id="fileTab"><a href="[##_article_rep_category_link_##]">[##_article_rep_category_##]</a></div>
+            <header class="post-head">
+              <div class="k">ENTRY · <a href="[##_article_rep_category_link_##]">[##_article_rep_category_##]</a></div>
+              <h1 class="post-title">[##_article_rep_title_##]</h1>
+              <div class="facts">
+                <div><span class="k">DATE</span><b>[##_article_rep_simple_date_##]</b></div>
+                <div><span class="k">CATEGORY</span><b>[##_article_rep_category_##]</b></div>
+                <div><span class="k">READ</span><b>~<i id="readMin">1</i> MIN</b></div>
+                <div><span class="k">COMMENTS</span><b><s_rp_count>[##_article_rep_rp_cnt_##]</s_rp_count></b></div>
+              </div>
+              <s_ad_div>
+                <div class="admin">
+                  <a href="[##_s_ad_m_link_##]">수정</a>
+                  <a href="#" onclick="[##_s_ad_s2_onclick_##]">[##_s_ad_s2_label_##]</a>
+                  <a href="#" onclick="[##_s_ad_d_onclick_##]">삭제</a>
+                </div>
+              </s_ad_div>
+            </header>
+            <s_if_var_show-hero>
+              <s_article_rep_thumbnail><figure class="hero"><img src="[##_article_rep_thumbnail_raw_url_##]" alt=""></figure></s_article_rep_thumbnail>
+            </s_if_var_show-hero>
+
+            <div id="article-view">
+              <div class="entry" id="entry">[##_article_rep_desc_##]</div>
+            </div>
+
+            <s_tag_label><div class="tags"><span class="k">TAGS</span>[##_tag_label_rep_##]</div></s_tag_label>
+
+            <nav class="prevnext">
+              <s_article_prev><a href="[##_article_prev_link_##]"><span class="k">← PREV</span><b>[##_article_prev_title_##]</b></a></s_article_prev>
+              <s_article_next><a href="[##_article_next_link_##]" class="next"><span class="k">NEXT →</span><b>[##_article_next_title_##]</b></a></s_article_next>
+            </nav>
+
+            <s_article_related>
+              <section class="related">
+                <h2 class="cover-title"><b>&gt;</b> SAME_FOLDER / [##_article_rep_category_##]</h2>
+                <ul>
+                  <s_article_related_rep>
+                    <li><a href="[##_article_related_rep_link_##]"><span>[##_article_related_rep_title_##]</span><i>[##_article_related_rep_date_##]</i></a></li>
+                  </s_article_related_rep>
+                </ul>
+              </section>
+            </s_article_related>
+
+            <section class="comments">[##_comment_group_##]</section>
+          </article>
+          <aside class="toc" id="toc"><div class="side-label toc-label" hidden>ON THIS PAGE</div><ol id="tocList" hidden></ol><div class="read"><span>PROGRESS <b id="pct">0%</b></span><i class="pbar"><span id="pbar"></span></i></div></aside>
+        </div>
+      </s_permalink_article_rep>
+    </s_article_rep>
+
+    <!-- 보호글 -->
+    <s_article_protected>
+      <div class="protected">
+        <div class="file-tab">LOCKED / [##_article_rep_category_##]</div>
+        <div class="post-head">
+          <h1 class="post-title">[##_article_rep_title_##]</h1>
+          <p class="k">// 보호되어 있는 글입니다. 비밀번호를 입력하세요.</p>
+          <div class="pw">
+            <span>&gt;</span>
+            <input type="password" maxlength="16" id="[##_article_password_##]" name="[##_article_password_##]" value="" placeholder="password_" onkeydown="if (event.keyCode == 13)[##_article_dissolve_##]">
+            <button type="button" onclick="[##_article_dissolve_##]">UNLOCK</button>
+          </div>
+        </div>
+      </div>
+    </s_article_protected>
+
+    <!-- 공지사항 -->
+    <s_notice_rep>
+      <s_index_article_rep>
+        <a class="row index-row notice-row" href="[##_notice_rep_link_##]">
+          <span class="mono date">[##_notice_rep_simple_date_##]</span>
+          <span class="cat">NOTICE</span>
+          <h3 class="row-title">[##_notice_rep_title_##]</h3>
+          <span class="arr">↗</span>
+        </a>
+      </s_index_article_rep>
+      <s_permalink_article_rep>
+        <div class="article-wrap">
+          <article class="post">
+            <div class="file-tab">NOTICE</div>
+            <header class="post-head">
+              <h1 class="post-title">[##_notice_rep_title_##]</h1>
+              <div class="facts"><div><span class="k">DATE</span><b>[##_notice_rep_simple_date_##]</b></div></div>
+            </header>
+            <div id="article-view"><div class="entry" id="entry">[##_notice_rep_desc_##]</div></div>
+          </article>
+        </div>
+      </s_permalink_article_rep>
+    </s_notice_rep>
+
+    <!-- 페이지 -->
+    <s_page_rep>
+      <div class="article-wrap">
+        <article class="post">
+          <div class="file-tab">PAGE</div>
+          <header class="post-head"><h1 class="post-title">[##_article_rep_title_##]</h1></header>
+          <div id="article-view"><div class="entry" id="entry">[##_article_rep_desc_##]</div></div>
+        </article>
+      </div>
+    </s_page_rep>
+  </div>
+
+  <!-- 방명록 -->
+  <s_guest>
+    <section class="guestbook">
+      <div class="list-head"><div class="k">GUESTBOOK</div><h1 class="list-title">방명록</h1><div class="sub">// 글과 상관없는 이야기는 여기에 남겨 주세요.</div></div>
+      <div class="comments">[##_guestbook_group_##]</div>
+    </section>
+  </s_guest>
+
+  <!-- 태그 클라우드 -->
+  <s_tag>
+    <section class="taglog">
+      <div class="list-head"><div class="k">INDEX OF TAGS</div><h1 class="list-title">태그</h1><div class="sub">// <b id="tagCount">—</b> tags</div></div>
+      <div class="tag-tools">
+        <label class="tag-filter"><span>&gt;</span><input type="search" id="tagFilter" placeholder="filter_" autocomplete="off" aria-label="태그 찾기"></label>
+        <div class="tag-sort" role="group" aria-label="정렬">
+          <button type="button" data-sort="pop" class="on">POPULAR</button><button type="button" data-sort="abc">가나다</button>
+        </div>
+      </div>
+      <div class="cloud" id="cloud">
+        <s_tag_rep><a href="[##_tag_link_##]" class="[##_tag_class_##]"><i>#</i><span>[##_tag_name_##]</span></a></s_tag_rep>
+      </div>
+      <p class="tag-empty" id="tagEmpty" hidden>// 맞는 태그가 없어요.</p>
+    </section>
+  </s_tag>
+
+  <!-- 페이징 -->
+  <s_paging>
+    <nav class="paging">
+      <a [##_prev_page_##] class="prev [##_no_more_prev_##]">[←]</a>
+      <s_paging_rep><a [##_paging_rep_link_##] class="num">[##_paging_rep_link_num_##]</a></s_paging_rep>
+      <a [##_next_page_##] class="next [##_no_more_next_##]">[→]</a>
+    </nav>
+  </s_paging>
+
+  [##_revenue_list_lower_##]
+
+  <footer class="foot"><span>© [##_blogger_##] — [##_title_##], [##_var_footer-text_##]</span><span>skin: Archive Index</span></footer>
+</div>
+
+</s_t3>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="./images/script.js"></script>
+</body>
+</html>

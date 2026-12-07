@@ -1,0 +1,17 @@
+# 생성되는 미리보기 (node tools/build-preview.js 로 다시 만들 수 있음)
+preview/
+
+# 업로드용 복사본과 압축 파일 (Releases 에 첨부)
+upload/
+*.zip
+
+# 디자인 시안
+prototype/
+
+# 작업 도구 설정
+.claude/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
