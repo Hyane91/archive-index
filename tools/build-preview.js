@@ -148,7 +148,7 @@ function permalink(key) {
     $article_next: true, article_next_link: "./entry-song.html", article_next_title: a.next,
     $article_related: true,
     $article_related_rep: S.posts.slice(1, 5).map((p) => ({ article_related_rep_link: linkOf(p), article_related_rep_title: p.title, article_related_rep_date: p.date })),
-    comment_group: commentGroup(true),
+    $rp: true, comment_group: commentGroup(true),
   };
 }
 
