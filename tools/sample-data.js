@@ -74,7 +74,7 @@ const review =
   '<p></p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin"><span><img src="' + ph("IMAGE · 게임 키 비주얼 1200×630", "#4f9a7d", "#173f31", 1200, 630) + '" alt=""></span><figcaption>대표 이미지 캡션 예시</figcaption></figure>' +
   '<p data-ke-size="size16">오로지 캐릭터 디자인만으로 내 관심을 얻은 작품<br>게임 시작 전 눈에 띈 건 두 명이었는데, 하나는 선장 포지션이고 하나는 정비사 포지션.</p>' +
   '<p data-ke-size="size16">&nbsp;</p>' +
-  '<p data-ke-size="size16">용어가 많은 편이지만 튜토리얼이 친절해서 금방 익숙해졌다.<br>이 문단은 <b>본문2(16px)</b> 예시이고, 한 문단 안의 줄바꿈(Shift+Enter)은 줄간격 28.8px을 따릅니다.</p>' +
+  '<p data-ke-size="size16">용어가 많은 편이지만 튜토리얼이 친절해서 금방 익숙해졌다.<br>이 문단은 <b>본문2(16px)</b> 예시이고, 줄바꿈(Shift+Enter)도 Enter 와 같은 문단 간격으로 보입니다.</p>' +
   '<p data-ke-size="size16">&nbsp;</p>' +
   '<p data-ke-size="size16">이하는 스포 있음</p>' +
   '<h4 data-ke-size="size20">공통 루트</h4>' +

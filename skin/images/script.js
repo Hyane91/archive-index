@@ -247,7 +247,7 @@
   /* ---------- 본문: 문단 모드 / 읽는 시간 / 목차 / 코드 하이라이트 ---------- */
   $$("#article-view .entry").forEach(function (entry) {
     /* 빈 문단(&nbsp;) 표시 + 모드 결정
-       line : 문단 사이 8px (Shift+Enter 도 같음), 빈 줄 = 글자 한 줄 높이
+       line : 문단 사이 6px (Shift+Enter 도 같음), 빈 줄 = 글자 한 줄 높이
        para : 일반 문단 글 → p 아래 20px, 빈 줄은 숨김
        auto : line 과 같음                                          */
     
