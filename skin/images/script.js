@@ -328,6 +328,29 @@
     if (window.hljs) $$("pre code", entry).forEach(function (el) { window.hljs.highlightElement(el); });
   });
 
+  /* 각주 말풍선: 화면 밖으로 나가지 않게 위치 보정 (모양은 style.css) */
+  var fnote = window.tistoryFootnote;
+  if (fnote && fnote.show) {
+    var fnShow = fnote.show;
+    fnote.show = function (el, post, no) {
+      var id = "tistoryFootnoteLayer_" + post + "_" + no, old = document.getElementById(id);
+      if (old) old.remove();
+      fnShow.call(fnote, el, post, no);
+      var layer = document.getElementById(id);
+      if (!layer) return;
+      var r = el.getBoundingClientRect(), w = layer.offsetWidth, vw = document.documentElement.clientWidth;
+      var x = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, vw - w - 12));
+      var above = r.top - layer.offsetHeight, bar = $(".side"), b = bar.getBoundingClientRect();
+      var min = b.width > vw / 2 ? b.bottom : 0;   /* 좁은 화면의 상단 바 */
+      layer.style.left = x + window.pageXOffset + "px";
+      layer.style.top = (above < min ? r.bottom + 10 : above) + window.pageYOffset + "px";
+    };
+    fnote.hide = function (post, no) {
+      var layer = document.getElementById("tistoryFootnoteLayer_" + post + "_" + no);
+      if (layer) layer.remove();
+    };
+  }
+
   /* 목차 + 읽은 정도 (넓은 화면에서만 보임). 소제목이 없어도 PROGRESS 는 표시 */
   var entry = $("#tt-body-page #article-view .entry"), toc = $("#toc");
   if (toc && !entry) toc.hidden = true;

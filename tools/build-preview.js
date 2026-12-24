@@ -203,7 +203,9 @@ const tistoryShim =
 /* 티스토리 T.config 흉내 (실제로는 head 에 들어감): 주소 끝에 ?owner 를 붙이면 블로그 주인으로 로그인한 상태 */
 /* 티스토리 기본 CSS(uselessPMargin.css): 문단 여백을 0 으로 강제 */
 const tistoryPMargin = "<style>.tt_article_useless_p_margin p{padding-top:0 !important;padding-bottom:0 !important;margin-top:0 !important;margin-bottom:0 !important}</style>";
-const tistoryConfig = tistoryPMargin + "<script>window.T={config:{ROLE:/[?&]owner/.test(location.search)?'owner':'guest'}};</script>";
+/* 티스토리 base.js 의 각주 말풍선과 같은 구조 */
+const tistoryFootnote = "<script>var tistoryFootnote={notes:{},add:function(e,t,n){this.notes[e+'_'+t]=n},show:function(e,t,n){var i=document.createElement('div');i.id='tistoryFootnoteLayer_'+t+'_'+n;i.style.font='11px/1 Dotum, Sans-serif';i.style.width='304px';i.style.position='absolute';i.style.zIndex='810302';i.innerHTML='<div style=\"height:6px;overflow:hidden\"></div><div style=\"padding:6px 0;background-image:url(//t1.daumcdn.net/tistory_admin/static/admin/editor/footnotes_02.png)\"><div style=\"padding-bottom:6px;border-bottom:1px solid #f2f1be;font-weight:bold;margin:0 15px 9px 15px\">각주 '+n+'</div><div style=\"margin:0 15px;line-height:1.5;overflow:hidden\">'+this.notes[t+'_'+n]+'</div></div><div style=\"height:15px;overflow:hidden\"></div>';document.body.appendChild(i)},hide:function(e,t){document.getElementById('tistoryFootnoteLayer_'+e+'_'+t).remove()}};</script>";
+const tistoryConfig = tistoryPMargin + tistoryFootnote + "<script>window.T={config:{ROLE:/[?&]owner/.test(location.search)?'owner':'guest'}};</script>";
 /* 미리보기 전용 패널: 페이지 이동 + 스킨 옵션 색 바꿔 보기 (현재 모드의 3색) */
 const defaults = {
   dark: { "--bg": vars["bg-color"], "--text": vars["text-color"], "--point": vars["point-color"] },

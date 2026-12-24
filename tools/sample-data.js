@@ -70,9 +70,15 @@ const songLists = ["봄 노래 모음", "여름 노래 모음", "가을 노래 �
 /* ---------- 샘플 글 1: 감상문 (이미지 + h4 + 더보기 접기 + 빈 줄 문단) ---------- */
 const more = (inner) =>
   '<div data-ke-type="moreLess" data-text-more="더보기" data-text-less="닫기"><a class="btn-toggle-moreless">더보기</a><div class="moreless-content">' + inner + "</div></div>";
+/* 티스토리 각주 출력 흉내 (번호 + 글 끝 목록 + 말풍선용 등록) */
+const note = (n) =>
+  '<sup class="footnote"><a href="#footnote_1_' + n + '" id="footnote_link_1_' + n + '" onmouseover="tistoryFootnote.show(this, 1, ' + n + ')" onmouseout="tistoryFootnote.hide(1, ' + n + ')" style="color:#f9650d; font-family: Verdana, Sans-serif; display: inline;"><span style="display: none;">[각주:</span>' + n + '<span style="display: none;">]</span></a></sup>';
+const notes = (list) =>
+  '<script>' + list.map((t, i) => 'tistoryFootnote.add(1, ' + (i + 1) + ', ' + JSON.stringify(t) + ');').join("") + '</script>' +
+  '<div class="footnotes"><ol class="footnotes">' + list.map((t, i) => '<li id="footnote_1_' + (i + 1) + '">' + t + ' <a href="#footnote_link_1_' + (i + 1) + '">[본문으로]</a></li>').join("") + "</ol></div>";
 const review =
   '<p></p><figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin"><span><img src="' + ph("IMAGE · 게임 키 비주얼 1200×630", "#4f9a7d", "#173f31", 1200, 630) + '" alt=""></span><figcaption>대표 이미지 캡션 예시</figcaption></figure>' +
-  '<p data-ke-size="size16">오로지 캐릭터 디자인만으로 내 관심을 얻은 작품<br>게임 시작 전 눈에 띈 건 두 명이었는데, 하나는 선장 포지션이고 하나는 정비사 포지션.</p>' +
+  '<p data-ke-size="size16">오로지 캐릭터 디자인만으로 내 관심을 얻은 작품<br>게임 시작 전 눈에 띈 건 두 명이었는데, 하나는 선장 포지션이고 하나는 정비사 포지션' + note(1) + '.</p>' +
   '<p data-ke-size="size16">&nbsp;</p>' +
   '<p data-ke-size="size16">용어가 많은 편이지만 튜토리얼이 친절해서 금방 익숙해졌다.<br>이 문단은 <b>본문2(16px)</b> 예시이고, 줄바꿈(Shift+Enter)도 Enter 와 같은 문단 간격으로 보입니다.</p>' +
   '<p data-ke-size="size16">&nbsp;</p>' +
@@ -89,8 +95,9 @@ const review =
   more('<p data-ke-size="size16">이 루트는 생각보다 무거웠다.</p>') +
   '<h4 data-ke-size="size20">총평</h4>' +
   '<blockquote data-ke-style="style2">캐릭터 하나 보고 시작해도 충분히 즐길 수 있는 작품. 다만 공통 루트가 좀 길다.</blockquote>' +
-  '<p data-ke-size="size16">별점으로 치면 ★★★★☆<br>다음 감상은 같은 제작사의 신작으로 할 예정.</p>' +
-  '<p data-ke-size="size14">본문3(14px) 예시 — 출처나 보충 설명에.</p>';
+  '<p data-ke-size="size16">별점으로 치면 ★★★★☆<br>다음 감상은 같은 제작사의 신작' + note(2) + '으로 할 예정.</p>' +
+  '<p data-ke-size="size14">본문3(14px) 예시 — 출처나 보충 설명에.</p>' +
+  notes(["탐사선의 엔진을 맡은 인물. 공통 루트에서는 거의 말이 없다.", "아직 제목만 공개된 상태라 정식 발표가 나오면 글을 고칠 예정. 각주가 길어져 두 줄이 넘어가면 번호 옆으로 줄을 맞춰 이렇게 이어집니다."]);
 
 /* ---------- 샘플 글 2: 노래 글 (h2 섹션 + 링크 + 영상 + 이미지 그리드 + 이름 칩 + 한 줄씩 가사) ---------- */
 const video = (label) =>
