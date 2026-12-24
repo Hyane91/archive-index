@@ -480,11 +480,11 @@ button { font: inherit; color: inherit; }
 /* =========================================================
    본문 (#article-view .entry)
    - 본문2(size16) = 16px, 줄간격 1.8 (= 28.8px)
-   - 문단 사이 --pgap 10px (Enter 와 Shift+Enter 똑같이), 빈 줄은 글자 한 줄 높이 그대로, 미디어 위아래 --gap 20px 로 똑같이
+   - 문단 사이 --pgap 8px (Enter 와 Shift+Enter 똑같이), 빈 줄은 글자 한 줄 높이 그대로, 미디어 위아래 --gap 20px 로 똑같이
    - 티스토리 기본 CSS(uselessPMargin.css)가 p 여백을 !important 로 0 으로 만들어서 문단 여백에는 !important 가 필요함
    - 문단 모드 (스킨 옵션): 자동 / 빈 줄 구분 / 문단 여백
    ========================================================= */
-#article-view .entry { --lh: 1.8; --gap: 20px; --pgap: 10px; font-size: 16px; line-height: var(--lh); color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
+#article-view .entry { --lh: 1.8; --gap: 20px; --pgap: 8px; font-size: 16px; line-height: var(--lh); color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
 #article-view .entry .contents_style > :first-child { margin-top: 0; }
 /* 티스토리 기본 본문 CSS 의 폰트 지정보다 우선 */
 #article-view .entry, #article-view .entry .contents_style, #article-view .entry .contents_style :is(p, li, h2, h3, h4, blockquote, td, th, figcaption) { font-family: var(--sans); }
