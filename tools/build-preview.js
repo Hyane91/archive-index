@@ -201,7 +201,9 @@ const tistoryShim =
   "<script>document.addEventListener('click',function(e){var b=e.target.closest('.btn-toggle-moreless');if(!b)return;e.preventDefault();" +
   "var d=b.closest('[data-ke-type=moreLess]');var o=d.classList.toggle('open');b.textContent=o?d.getAttribute('data-text-less'):d.getAttribute('data-text-more');});</script>";
 /* 티스토리 T.config 흉내 (실제로는 head 에 들어감): 주소 끝에 ?owner 를 붙이면 블로그 주인으로 로그인한 상태 */
-const tistoryConfig = "<script>window.T={config:{ROLE:/[?&]owner/.test(location.search)?'owner':'guest'}};</script>";
+/* 티스토리 기본 CSS(uselessPMargin.css): 문단 여백을 0 으로 강제 */
+const tistoryPMargin = "<style>.tt_article_useless_p_margin p{padding-top:0 !important;padding-bottom:0 !important;margin-top:0 !important;margin-bottom:0 !important}</style>";
+const tistoryConfig = tistoryPMargin + "<script>window.T={config:{ROLE:/[?&]owner/.test(location.search)?'owner':'guest'}};</script>";
 /* 미리보기 전용 패널: 페이지 이동 + 스킨 옵션 색 바꿔 보기 (현재 모드의 3색) */
 const defaults = {
   dark: { "--bg": vars["bg-color"], "--text": vars["text-color"], "--point": vars["point-color"] },

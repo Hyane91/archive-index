@@ -247,17 +247,79 @@
   /* ---------- 본문: 문단 모드 / 읽는 시간 / 목차 / 코드 하이라이트 ---------- */
   $$("#article-view .entry").forEach(function (entry) {
     /* 빈 문단(&nbsp;) 표시 + 모드 결정
-       line : 한 줄씩 쓰고 빈 줄로 문단을 나누는 글 → p 간격 0, 빈 줄 = 32px
-       para : 일반 문단 글 → p 아래 32px, 빈 줄은 숨김
-       auto : 빈 문단이 2개 이상이면 line, 아니면 para                 */
-    var blanks = 0;
+       line : 문단 사이 8px, 빈 줄 = 20px
+       para : 일반 문단 글 → p 아래 20px, 빈 줄은 숨김
+       auto : line 과 같음                                          */
+    
     $$("p", entry).forEach(function (p) {
       var empty = !p.textContent.replace(/ /g, " ").trim() && !p.querySelector("img,iframe,video,figure,input");
-      if (empty) { p.classList.add("ke-blank"); blanks++; }
+      if (empty) p.classList.add("ke-blank");
     });
     var mode = (body.getAttribute("data-para") || "auto").trim();
-    if (mode !== "line" && mode !== "para") mode = blanks >= 2 ? "line" : "para";
+    if (mode !== "para") mode = "line";   /* 자동: 문단 사이는 조금 띄우고, 빈 줄은 더 넓게 */
     entry.classList.add("mode-" + mode);
+
+    /* 가사형 글: 짧은 줄마다 Enter 를 친 글 (이어진 문단 20쌍 이상, 평균 40자 미만).
+       줄 사이가 이미 문단 간격이라, Shift+Enter 로 띄운 절 구분은 더 넓게 둠 */
+    var lines = $$("p:not(.ke-blank) + p:not(.ke-blank)", entry);
+    var lyric = lines.length >= 20 &&
+      lines.reduce(function (sum, p) { return sum + p.textContent.trim().length; }, 0) / lines.length < 40;
+    function verse(p) { if (lyric && p && p.tagName === "P") p.classList.add("ke-verse"); }
+
+    /* Shift+Enter 를 두 번 이상 눌러 띄운 곳도 문단 나눔으로 취급 (한 번은 그냥 줄바꿈) */
+    function splitBr(p) {
+      var walk = document.createTreeWalker(p, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT), n;
+      var run = [], gaps = [], started = false;
+      function flush(end) {
+        if (run.length > 1 || (run.length && (end || !started))) {
+          if (started && !end) {
+            var s = document.createElement("span");
+            s.className = "ke-pbreak" + (lyric || run.length > 2 ? " wide" : "");
+            run[0].parentNode.insertBefore(s, run[0]);
+          }
+          else if (!started) verse(p);
+          else if (run.length > 1) verse(p.nextElementSibling);
+          run.forEach(function (b) { b.classList.add("ke-trim"); });
+          gaps.forEach(function (t) { t.nodeValue = ""; });
+        }
+        run = []; gaps = [];
+      }
+      var nodes = [];
+      while ((n = walk.nextNode())) nodes.push(n);
+      nodes.forEach(function (n) {
+        if (n.nodeName === "BR") run.push(n);
+        else if (n.nodeType === 3 && !n.nodeValue.trim()) { if (run.length) gaps.push(n); }
+        else if (n.nodeType === 3 || /^(IMG|IFRAME|VIDEO|INPUT)$/.test(n.nodeName)) { flush(false); started = true; }
+      });
+      flush(true);
+    }
+    $$("p:not(.ke-blank)", entry).forEach(splitBr);
+
+    /* 미디어 위아래 간격 맞추기: 바로 옆의 빈 문단과, 옆 문단 끝/앞에 남은 줄바꿈을 숨김 */
+    function trimBr(node, back) {
+      var n = back ? node.lastChild : node.firstChild;
+      while (n) {
+        if (n.nodeName === "BR") n.classList.add("ke-trim");
+        else if (n.nodeType === 1) {
+          trimBr(n, back);
+          if (n.textContent.trim() || n.querySelector("img,iframe,video")) return;
+        }
+        else if (n.nodeType === 3 && n.textContent.trim()) return;
+        n = back ? n.previousSibling : n.nextSibling;
+      }
+    }
+    function tidy(media, back) {
+      var n = media;
+      while ((n = back ? n.previousElementSibling : n.nextElementSibling)) {
+        if (n.classList.contains("ke-blank")) n.classList.add("ke-trim");
+        else if (n.tagName === "P" && !n.classList.contains("ke-media")) { trimBr(n, back); return; }
+        else if (n.tagName !== "SCRIPT" && n.tagName !== "STYLE") return;
+      }
+    }
+    $$("p", entry).forEach(function (p) {
+      if (!p.textContent.trim() && p.querySelector("img,iframe,video")) p.classList.add("ke-media");
+    });
+    $$("figure, p.ke-media", entry).forEach(function (m) { tidy(m, true); tidy(m, false); });
 
     /* 읽는 시간 (한글 약 500자/분) */
     var rm = $("#readMin");

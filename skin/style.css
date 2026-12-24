@@ -480,10 +480,11 @@ button { font: inherit; color: inherit; }
 /* =========================================================
    본문 (#article-view .entry)
    - 본문2(size16) = 16px, 줄간격 1.8 (= 28.8px)
-   - 문단/미디어 아래 간격 32px (줄간격보다 살짝 넓게)
+   - 문단 사이 --pgap 8px (구분이 갈 정도만), 미디어 위아래 --gap 20px 로 똑같이
+   - 티스토리 기본 CSS(uselessPMargin.css)가 p 여백을 !important 로 0 으로 만들어서 문단 여백에는 !important 가 필요함
    - 문단 모드 (스킨 옵션): 자동 / 빈 줄 구분 / 문단 여백
    ========================================================= */
-#article-view .entry { --lh: 1.8; --gap: 2em; font-size: 16px; line-height: var(--lh); color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
+#article-view .entry { --lh: 1.8; --gap: 20px; --pgap: 8px; font-size: 16px; line-height: var(--lh); color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
 #article-view .entry .contents_style > :first-child { margin-top: 0; }
 /* 티스토리 기본 본문 CSS 의 폰트 지정보다 우선 */
 #article-view .entry, #article-view .entry .contents_style, #article-view .entry .contents_style :is(p, li, h2, h3, h4, blockquote, td, th, figcaption) { font-family: var(--sans); }
@@ -492,9 +493,10 @@ button { font: inherit; color: inherit; }
 #article-view .entry [style*="color: #000000"], #article-view .entry [style*="color:#000000"], #article-view .entry [style*="color: rgb(0, 0, 0)"] { color: inherit !important; }
 
 /* 문단 */
-#article-view .entry p { margin: 0 0 var(--gap); }
+#article-view .entry p { margin: 0 0 var(--gap) !important; }
 #article-view .entry.mode-para p.ke-blank { display: none; }
-#article-view .entry.mode-line p { margin: 0; }
+#article-view .entry.mode-line p { margin: 0 !important; }
+#article-view .entry.mode-line p:not(.ke-blank) + p:not(.ke-blank) { margin-top: var(--pgap) !important; }
 #article-view .entry.mode-line p.ke-blank { height: var(--gap); }
 #article-view .entry.mode-line p:not(.ke-blank) + figure,
 #article-view .entry.mode-line p:not(.ke-blank) + blockquote,
@@ -503,7 +505,15 @@ button { font: inherit; color: inherit; }
 #article-view .entry.mode-line p:not(.ke-blank) + table,
 #article-view .entry.mode-line p:not(.ke-blank) + ul,
 #article-view .entry.mode-line p:not(.ke-blank) + ol { margin-top: var(--gap); }
-#article-view .entry figure + p.ke-blank, #article-view .entry blockquote + p.ke-blank { display: none; }
+#article-view .entry blockquote + p.ke-blank { display: none; }
+/* 미디어 바로 위아래의 빈 줄은 숨기고 (script.js 가 표시) 간격은 미디어 여백으로만 */
+#article-view .entry .ke-trim { display: none; }
+#article-view .entry p.ke-media { margin: var(--gap) 0 !important; }
+/* 가사처럼 줄마다 Enter 로 쓴 글: 절이 바뀌는 곳은 더 넓게 */
+#article-view .entry.mode-line p:not(.ke-blank) + p.ke-verse:not(.ke-blank) { margin-top: var(--gap) !important; }
+/* Shift+Enter 두 번 = 문단 나눔 (script.js 가 줄바꿈 대신 넣음), 세 번 이상 = 빈 줄 */
+#article-view .entry .ke-pbreak { display: block; height: var(--pgap); }
+#article-view .entry .ke-pbreak.wide, #article-view .entry.mode-para .ke-pbreak { height: var(--gap); }
 #article-view .entry p[data-ke-size="size18"] { font-size: 18px; }
 #article-view .entry p[data-ke-size="size16"] { font-size: 16px; }
 #article-view .entry p[data-ke-size="size14"] { font-size: 14px; }
@@ -529,7 +539,7 @@ button { font: inherit; color: inherit; }
 #article-view .entry a { color: var(--point); text-decoration: underline; text-underline-offset: 3px; }
 
 /* 미디어 */
-#article-view .entry figure { margin: 0 0 var(--gap); max-width: 100%; }
+#article-view .entry figure { margin: var(--gap) 0; max-width: 100%; }
 #article-view .entry img { max-width: 100%; height: auto; }
 #article-view .entry figure.imageblock, #article-view .entry figure.imagegridblock, #article-view .entry figure[data-ke-type="video"] { border: 1px solid var(--line); padding: 10px; background: var(--soft); width: auto !important; }
 /* 이미지 아래 빈틈 제거 (이미지가 글자 기준선에 놓여 생기는 공간) */
@@ -567,12 +577,12 @@ button { font: inherit; color: inherit; }
 #article-view .entry [data-ke-type="moreLess"] { margin: 0 0 var(--gap); border: 1px solid var(--line); background: var(--bg); }
 #article-view .entry [data-ke-type="moreLess"] .btn-toggle-moreless { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 16px; color: var(--text); font: 500 13px var(--mono); text-decoration: none; cursor: pointer; }
 #article-view .entry [data-ke-type="moreLess"] .btn-toggle-moreless::before { content: "[+]"; color: var(--point); }
-#article-view .entry [data-ke-type="moreLess"] .btn-toggle-moreless::after { content: "SPOILER"; margin-left: auto; font-size: 11px; letter-spacing: .14em; color: var(--muted); }
 #article-view .entry [data-ke-type="moreLess"] .btn-toggle-moreless:hover { background: var(--soft); }
 #article-view .entry [data-ke-type="moreLess"].open .btn-toggle-moreless { border-bottom: 1px dashed var(--line); }
 #article-view .entry [data-ke-type="moreLess"].open .btn-toggle-moreless::before { content: "[−]"; }
 #article-view .entry [data-ke-type="moreLess"] .moreless-content { margin: 0; padding: 20px 18px; }
-#article-view .entry .moreless-content > :last-child { margin-bottom: 0; }
+#article-view .entry .moreless-content > :first-child { margin-top: 0 !important; }
+#article-view .entry .moreless-content > :last-child { margin-bottom: 0 !important; }
 
 /* 코드 · 표 · 구분선 */
 #article-view .entry code { font-family: var(--mono); font-size: .9em; padding: .1em .4em; background: var(--soft); border-radius: 4px; }
