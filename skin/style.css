@@ -471,6 +471,19 @@ button { font: inherit; color: inherit; }
 .comments .tt_txt_user { display: block; font: 12px var(--mono); color: var(--point); margin-bottom: 4px; }
 .comments .tt-cmt { min-height: 60px; outline: none; color: var(--text); font-size: 14px; line-height: 1.7; }
 .comments .tt-cmt:empty::before { content: attr(placeholder); color: var(--muted); }
+/* 로그아웃 상태의 입력칸은 .tt-cmt 가 아니라 textarea 로 나옴 (브라우저 기본 흰 배경 제거) */
+.comments .tt-box-textarea textarea { display: block; width: 100%; height: 100%; min-height: 88px; margin: 0; padding: 0; border: 0; border-radius: 0; outline: none; resize: none; background: transparent; color: var(--text); font: 14px/1.7 var(--sans); }
+.comments .tt-box-textarea textarea::placeholder, .comments .tt-box-account input::placeholder { color: var(--muted); opacity: 1; }
+/* 스크롤바: 내용이 넘칠 때만, 화살표 없이 얇게 */
+.comments .tt-box-textarea .tt-inner-g { overflow-x: hidden; overflow-y: auto; }
+.comments .tt-box-textarea :is(.tt-inner-g, textarea)::-webkit-scrollbar { width: 6px; height: 6px; }
+.comments .tt-box-textarea :is(.tt-inner-g, textarea)::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.comments .tt-box-textarea :is(.tt-inner-g, textarea)::-webkit-scrollbar-track { background: transparent; }
+.comments .tt-box-textarea :is(.tt-inner-g, textarea)::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text) 28%, var(--bg)); border-radius: 3px; }
+.comments .tt-box-textarea :is(.tt-inner-g, textarea)::-webkit-scrollbar-thumb:hover { background: var(--point); }
+@supports not selector(::-webkit-scrollbar) {
+  .comments .tt-box-textarea :is(.tt-inner-g, textarea) { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 28%, var(--bg)) transparent; }
+}
 .comments .tt-box-write { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font: 12px var(--mono); }
 .comments .tt-btn_register { padding: 9px 20px; border: 0; background: var(--point); color: var(--bg); font: 700 13px var(--mono); cursor: pointer; }
 .comments .tt-btn_register:disabled { opacity: .45; cursor: default; }
