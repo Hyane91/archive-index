@@ -247,7 +247,7 @@
   /* ---------- 본문: 문단 모드 / 읽는 시간 / 목차 / 코드 하이라이트 ---------- */
   $$("#article-view .entry").forEach(function (entry) {
     /* 빈 문단(&nbsp;) 표시 + 모드 결정
-       line : 문단 사이 8px, 빈 줄 = 20px
+       line : 문단 사이 10px (Shift+Enter 도 같음), 빈 줄 = 글자 한 줄 높이
        para : 일반 문단 글 → p 아래 20px, 빈 줄은 숨김
        auto : line 과 같음                                          */
     
@@ -259,41 +259,40 @@
     if (mode !== "para") mode = "line";   /* 자동: 문단 사이는 조금 띄우고, 빈 줄은 더 넓게 */
     entry.classList.add("mode-" + mode);
 
-    /* 가사형 글: 짧은 줄마다 Enter 를 친 글 (이어진 문단 20쌍 이상, 평균 40자 미만).
-       줄 사이가 이미 문단 간격이라, Shift+Enter 로 띄운 절 구분은 더 넓게 둠 */
-    var lines = $$("p:not(.ke-blank) + p:not(.ke-blank)", entry);
-    var lyric = lines.length >= 20 &&
-      lines.reduce(function (sum, p) { return sum + p.textContent.trim().length; }, 0) / lines.length < 40;
-    function verse(p) { if (lyric && p && p.tagName === "P") p.classList.add("ke-verse"); }
-
-    /* Shift+Enter 를 두 번 이상 눌러 띄운 곳도 문단 나눔으로 취급 (한 번은 그냥 줄바꿈) */
-    function splitBr(p) {
-      var walk = document.createTreeWalker(p, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT), n;
-      var run = [], gaps = [], started = false;
-      function flush(end) {
-        if (run.length > 1 || (run.length && (end || !started))) {
-          if (started && !end) {
-            var s = document.createElement("span");
-            s.className = "ke-pbreak" + (lyric || run.length > 2 ? " wide" : "");
-            run[0].parentNode.insertBefore(s, run[0]);
-          }
-          else if (!started) verse(p);
-          else if (run.length > 1) verse(p.nextElementSibling);
-          run.forEach(function (b) { b.classList.add("ke-trim"); });
-          gaps.forEach(function (t) { t.nodeValue = ""; });
-        }
-        run = []; gaps = [];
+    /* 문단 앞뒤에 Shift+Enter 로 만든 빈 줄이 이미 있으면 그 줄만 남기고 문단 간격은 더하지 않음 */
+    function edgeBr(node, back) {
+      var walk = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT), list = [], n, c = 0;
+      while ((n = walk.nextNode())) list.push(n);
+      if (back) list.reverse();
+      for (var i = 0; i < list.length; i++) {
+        n = list[i];
+        if (n.nodeName === "BR") c++;
+        else if (n.nodeType === 3 ? n.textContent.trim() : /^(IMG|IFRAME|VIDEO|INPUT)$/.test(n.nodeName)) break;
       }
-      var nodes = [];
-      while ((n = walk.nextNode())) nodes.push(n);
-      nodes.forEach(function (n) {
-        if (n.nodeName === "BR") run.push(n);
-        else if (n.nodeType === 3 && !n.nodeValue.trim()) { if (run.length) gaps.push(n); }
-        else if (n.nodeType === 3 || /^(IMG|IFRAME|VIDEO|INPUT)$/.test(n.nodeName)) { flush(false); started = true; }
-      });
-      flush(true);
+      return c;
     }
-    $$("p:not(.ke-blank)", entry).forEach(splitBr);
+    $$("p:not(.ke-blank) + p:not(.ke-blank)", entry).forEach(function (p) {
+      if (edgeBr(p.previousElementSibling, true) > 1 || edgeBr(p, false) > 0) p.classList.add("ke-spaced");
+    });
+
+    /* Shift+Enter 한 번은 Enter 와 같은 간격으로 (두 번 이상은 빈 줄 그대로) */
+    $$("p:not(.ke-blank)", entry).forEach(function (p) {
+      var walk = document.createTreeWalker(p, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+      var n, run = [], started = false, single = [];
+      while ((n = walk.nextNode())) {
+        if (n.nodeName === "BR") run.push(n);
+        else if (n.nodeType === 3 ? n.textContent.trim() : /^(IMG|IFRAME|VIDEO|INPUT)$/.test(n.nodeName)) {
+          if (started && run.length === 1) single.push(run[0]);
+          run = []; started = true;
+        }
+      }
+      single.forEach(function (br) {
+        var s = document.createElement("span");
+        s.className = "ke-pbreak";
+        br.parentNode.insertBefore(s, br);
+        br.classList.add("ke-trim");
+      });
+    });
 
     /* 미디어 위아래 간격 맞추기: 바로 옆의 빈 문단과, 옆 문단 끝/앞에 남은 줄바꿈을 숨김 */
     function trimBr(node, back) {

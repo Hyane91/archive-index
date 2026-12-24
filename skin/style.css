@@ -480,24 +480,26 @@ button { font: inherit; color: inherit; }
 /* =========================================================
    본문 (#article-view .entry)
    - 본문2(size16) = 16px, 줄간격 1.8 (= 28.8px)
-   - 문단 사이 --pgap 8px (구분이 갈 정도만), 미디어 위아래 --gap 20px 로 똑같이
+   - 문단 사이 --pgap 10px (Enter 와 Shift+Enter 똑같이), 빈 줄은 글자 한 줄 높이 그대로, 미디어 위아래 --gap 20px 로 똑같이
    - 티스토리 기본 CSS(uselessPMargin.css)가 p 여백을 !important 로 0 으로 만들어서 문단 여백에는 !important 가 필요함
    - 문단 모드 (스킨 옵션): 자동 / 빈 줄 구분 / 문단 여백
    ========================================================= */
-#article-view .entry { --lh: 1.8; --gap: 20px; --pgap: 8px; font-size: 16px; line-height: var(--lh); color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
+#article-view .entry { --lh: 1.8; --gap: 20px; --pgap: 10px; font-size: 16px; line-height: var(--lh); color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
 #article-view .entry .contents_style > :first-child { margin-top: 0; }
 /* 티스토리 기본 본문 CSS 의 폰트 지정보다 우선 */
 #article-view .entry, #article-view .entry .contents_style, #article-view .entry .contents_style :is(p, li, h2, h3, h4, blockquote, td, th, figcaption) { font-family: var(--sans); }
 
 /* 에디터가 박아 넣은 검정 글자색(#000000)은 "기본 글자색"으로 취급 */
 #article-view .entry [style*="color: #000000"], #article-view .entry [style*="color:#000000"], #article-view .entry [style*="color: rgb(0, 0, 0)"] { color: inherit !important; }
+/* 진한 회색(#333333)도 블랙 모드에서 안 보이므로 같은 취급 (배경색으로 쓴 경우는 제외) */
+#article-view .entry [style*="color: #333333"]:not([style*="background-color: #333333"]):not([style*="background-color:#333333"]), #article-view .entry [style*="color:#333333"]:not([style*="background-color: #333333"]):not([style*="background-color:#333333"]), #article-view .entry [style*="color: rgb(51, 51, 51)"]:not([style*="background-color: rgb(51, 51, 51)"]) { color: inherit !important; }
 
 /* 문단 */
 #article-view .entry p { margin: 0 0 var(--gap) !important; }
 #article-view .entry.mode-para p.ke-blank { display: none; }
 #article-view .entry.mode-line p { margin: 0 !important; }
 #article-view .entry.mode-line p:not(.ke-blank) + p:not(.ke-blank) { margin-top: var(--pgap) !important; }
-#article-view .entry.mode-line p.ke-blank { height: var(--gap); }
+#article-view .entry.mode-line p.ke-blank { min-height: calc(var(--lh) * 1em); }
 #article-view .entry.mode-line p:not(.ke-blank) + figure,
 #article-view .entry.mode-line p:not(.ke-blank) + blockquote,
 #article-view .entry.mode-line p:not(.ke-blank) + [data-ke-type="moreLess"],
@@ -509,11 +511,11 @@ button { font: inherit; color: inherit; }
 /* 미디어 바로 위아래의 빈 줄은 숨기고 (script.js 가 표시) 간격은 미디어 여백으로만 */
 #article-view .entry .ke-trim { display: none; }
 #article-view .entry p.ke-media { margin: var(--gap) 0 !important; }
-/* 가사처럼 줄마다 Enter 로 쓴 글: 절이 바뀌는 곳은 더 넓게 */
-#article-view .entry.mode-line p:not(.ke-blank) + p.ke-verse:not(.ke-blank) { margin-top: var(--gap) !important; }
-/* Shift+Enter 두 번 = 문단 나눔 (script.js 가 줄바꿈 대신 넣음), 세 번 이상 = 빈 줄 */
+/* Shift+Enter 한 번 = Enter 와 같은 문단 간격 (script.js 가 줄바꿈 자리에 넣음) */
 #article-view .entry .ke-pbreak { display: block; height: var(--pgap); }
-#article-view .entry .ke-pbreak.wide, #article-view .entry.mode-para .ke-pbreak { height: var(--gap); }
+#article-view .entry.mode-para .ke-pbreak { height: var(--gap); }
+/* 앞 문단 끝이나 이 문단 앞에 Shift+Enter 로 만든 빈 줄이 있으면 문단 간격을 더하지 않음 */
+#article-view .entry.mode-line p:not(.ke-blank) + p.ke-spaced:not(.ke-blank) { margin-top: 0 !important; }
 #article-view .entry p[data-ke-size="size18"] { font-size: 18px; }
 #article-view .entry p[data-ke-size="size16"] { font-size: 16px; }
 #article-view .entry p[data-ke-size="size14"] { font-size: 14px; }
